@@ -297,9 +297,9 @@ export class Peer extends EventEmitterWithError<PeerErrorType, PeerEvents> {
 				.retrieveId({ signal: this._retrieveIdController.signal })
 				.then((id) => this._initialize(id))
 				.catch((error) => {
-					if (!this.destroyed && !this.disconnected) {
-						this._abort(PeerErrorType.ServerError, error);
-					}
+						if (!this.destroyed && !this.disconnected) {
+							this._abort(PeerErrorType.ServerError, error);
+						}
 				});
 		}
 	}
